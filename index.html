@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Financeiro | Portfólio</title>
+  
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="topo">
+      <div class="topo-text">
+        <h1>Dashboard Financeiro</h1>
+        <p>Controle estratégico de fluxo de caixa</p>
+      </div>
+      <button id="export-btn" class="btn-secondary">
+        <i class="ph ph-download-simple"></i> Exportar CSV
+      </button>
+    </header>
+
+    <section class="resumo">
+      <div class="card saldo">
+        <h2>Saldo Atual</h2>
+        <p id="balance">R$ 0,00</p>
+      </div>
+
+      <div class="card receita">
+        <h2>Receitas</h2>
+        <p id="money-plus">R$ 0,00</p>
+      </div>
+
+      <div class="card despesa">
+        <h2>Despesas</h2>
+        <p id="money-minus">R$ 0,00</p>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+        
+      <div class="dashboard-col-left">
+        <section class="formulario">
+          <h2>Nova Transação</h2>
+          
+          <form id="form">
+            <input type="text" id="text" placeholder="Descrição (ex: Aluguel, Salário)" required>
+            
+            <input type="number" id="amount" placeholder="Valor" step="0.01" required>
+
+            <select id="category" required>
+              <option value="Receita">Receita</option>
+              <option value="Moradia">Moradia</option>
+              <option value="Alimentação">Alimentação</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Lazer">Lazer</option>
+              <option value="Outros">Outros</option>
+            </select>
+
+            <button type="submit" class="btn-primary">Adicionar Transação</button>
+          </form>
+        </section>
+
+        <section class="historico">
+          <h2>Histórico de Transações</h2>
+          <ul id="list" class="lista-transacoes"></ul>
+        </section>
+      </div>
+
+      <div class="dashboard-col-right">
+        <section class="grafico-container">
+          <h2>Despesas por Categoria</h2>
+          <div class="canvas-wrapper">
+             <canvas id="expensesChart"></canvas>
+          </div>
+        </section>
+      </div>
+
+    </div> </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
